@@ -1,0 +1,50 @@
+# Exported from Render on 2026-02-03T17:24:38Z
+version: "1"
+services:
+- type: web
+  name: outlineVPNBOT
+  runtime: python
+  repo: https://github.com/Navruzbek12/outlineVPNBOT
+  plan: free
+  envVars:
+  - key: DATABASE_NAME
+    sync: false
+  - key: FREE_TRIAL_DAYS
+    sync: false
+  - key: DEFAULT_KEY_LIMIT_GB
+    sync: false
+  - key: REFERRAL_BONUS_DAYS
+    sync: false
+  - key: ADMIN_CHAT_ID
+    sync: false
+  - key: BONUS_DAYS_1_YEAR
+    sync: false
+  - key: BONUS_DAYS_3_MONTH
+    sync: false
+  - key: BONUS_DAYS_1_MONTH
+    sync: false
+  - key: PRICE_1_YEAR
+    sync: false
+  - key: PRICE_3_MONTH
+    sync: false
+  - key: PRICE_1_MONTH
+    sync: false
+  - key: PAYMENT_BANK
+    sync: false
+  - key: PAYMENT_CARD_NAME
+    sync: false
+  - key: PAYMENT_CARD_NUMBER
+    sync: false
+  - key: ADMIN_IDS
+    sync: false
+  - key: OUTLINE_API_SECRET
+    sync: false
+  - key: OUTLINE_SERVER_URL
+    sync: false
+  - key: BOT_TOKEN
+    sync: false
+  region: virginia
+  buildCommand: pip install -r requirements.txt
+  startCommand: python main.py
+  healthCheckPath: /health
+  autoDeployTrigger: commit
